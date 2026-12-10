@@ -42,5 +42,5 @@ if __name__ == "__main__":
     for f in frames[1:]:
         df = df.merge(f, on=["country", "iso3", "year"], how="outer")
     os.makedirs("data", exist_ok=True)
-    df.to_csv("data/worldbank_tourism.csv", index=False)
+    df.to_csv("data/raw/worldbank_tourism.csv", index=False)
     print("saved", df.shape)
