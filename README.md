@@ -4,6 +4,7 @@ Interactive dashboard comparing Zimbabwe's international tourism arrivals and re
 
 **Live app:** [Open the dashboard](https://zimbabwe-tourism-dashboard.streamlit.app)
 
+![Dashboard screenshot 1](docs/summary.png)
 ![Dashboard screenshot](docs/screenshot.png)
 
 ## Why I built this
