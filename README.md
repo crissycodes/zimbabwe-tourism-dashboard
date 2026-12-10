@@ -2,6 +2,10 @@
 
 Interactive dashboard comparing Zimbabwe's international tourism arrivals and receipts with eight Southern and East African neighbours, using World Bank and UN Tourism open data. Shows long-run trends up to 2019-2020, the COVID-19 collapse in arrivals, and where the data runs out.
 
+**Live app:** [Open the dashboard](https://zimbabwe-tourism-dashboard.streamlit.app)
+
+![Dashboard screenshot](docs/screenshot.png)
+
 ## Why I built this
 I'm a software engineer in Victoria Falls, working in the tourism industry and studying for an MSc in Data Science. I wanted to look at the public data behind the sector I work in, and to practise documenting data quality honestly.
 
