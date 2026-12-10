@@ -42,15 +42,28 @@ years = st.sidebar.slider(
 )
 
 with st.sidebar.expander("About this dashboard"):
-    st.markdown(
-        "Built by **Christopher Kada**, a software engineer in Victoria Falls, "
-        "Zimbabwe, studying for an MSc in Data Science.\n\n"
-        "Arrivals are counted differently across countries, so each country is "
-        "best compared with its own history. Receipts are in current US dollars "
-        "(not adjusted for inflation).\n\n"
-        "[GitHub](https://github.com/crissycodes) · "
-        "[LinkedIn](https://www.linkedin.com/in/christopherkada)"
-    )
+    st.markdown("""
+**About the project**
+This dashboard compares international tourism in Zimbabwe with eight Southern and East African neighbours: South Africa, Zambia, Botswana, Namibia, Mozambique, Tanzania, Kenya and Malawi.
+
+**About me**
+I'm Christopher Kada, a software engineer in Victoria Falls, Zimbabwe, working in the tourism industry and studying for an MSc in Data Science. I built this to explore the public data behind the sector I work in.
+
+**Data**
+World Bank World Development Indicators (2000-2025 requested). Arrivals were originally compiled by UN Tourism and are licensed CC BY-4.0. Data retrieved: DD Month YYYY.
+
+**How to read it**
+- *Arrivals* are counted differently by country (border counts, hotel data, air arrivals only), so compare each country with its own history, not with another country's level.
+- *Index (2019 = 100)* shows a country's arrivals relative to its own 2019.
+- *Receipts* are in current US dollars, not adjusted for inflation.
+- *Receipts per arrival* is a rough figure, because the two series may not cover the same visitors.
+- A *blank* means no value was published. It does not mean zero.
+
+**What it can't show**
+No country in this dataset has arrivals data after 2020, so a recovery can't be measured here.
+
+[GitHub](https://github.com/crissycodes) · [LinkedIn](https://www.linkedin.com/in/christopherkada)
+""")
 
 if not chosen:
     st.info("Select at least one country in the sidebar.")
@@ -59,10 +72,19 @@ if not chosen:
 sub = df[df["country"].isin(chosen) & df["year"].between(*years)]
 cov = coverage(df)  # first/last year with arrivals data, per country
 
-tab1, tab2, tab3, tab4 = st.tabs(
-    ["Arrivals", f"COVID shock (2019 = 100)", "Receipts", "Data availability"]
+tab0, tab1, tab2, tab3, tab4 = st.tabs(
+    ["Summary", "Arrivals", "COVID shock (2019 = 100)", "Receipts", "Data availability"]
 )
 
+with tab0:
+    st.subheader("What the data shows")
+    st.markdown("""
+- **Arrivals fell sharply in 2020 wherever data exists:** to about 11% of the 2019 level in Namibia, 26% in South Africa, 28% in Zimbabwe and 40% in Zambia.
+- **Zimbabwe's tourism receipts fell from $285M (2019) to $66M (2020).**
+- **No country in this dataset has arrivals data after 2020,** so a recovery can't be shown.
+- **Coverage is uneven.** Botswana has only 13 years of values, and five of the nine countries have no 2020 value.
+""")
+    st.caption("Arrivals are counted differently by country, so these are changes within each country, not comparisons of size.")
 # ---- Tab 1: arrivals over time ----
 with tab1:
     d = sub.dropna(subset=["arrivals"])
